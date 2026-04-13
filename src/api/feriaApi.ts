@@ -301,6 +301,7 @@ export type EngagementDashboard = {
   registrationWeekTrend: 'up' | 'down' | 'same';
   hasUsedTutor: boolean;
   impulseIndex: number;
+  dailyInsight?: string;
 };
 
 export type EngagementSummary = {
@@ -408,6 +409,7 @@ export type UserProfileResponse = {
   userId: string;
   email: string | null;
   name: string | null;
+  picture: string | null;
   context: string | null;
   isOnboardingComplete: boolean;
   hasUserRow: boolean;

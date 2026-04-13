@@ -1,15 +1,14 @@
 import { IonContent, IonPage, IonSpinner } from '@ionic/react';
 import { useEffect, useState } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
-import { useAuth } from '../auth/AuthContext';
-import { isCognitoConfigured } from '../auth/configureAmplify';
-import { FeriaAppShell } from '../components/FeriaAppShell';
-import ThemeToggle from '../components/ThemeToggle';
 import {
   getUserProfile,
   isFeriaApiConfigured,
   syncUserProfile,
 } from '../api/feriaApi';
+import { useAuth } from '../auth/AuthContext';
+import { isCognitoConfigured } from '../auth/configureAmplify';
+import { FeriaAppShell } from '../components/FeriaAppShell';
 import {
   isOnboardingComplete,
   syncOnboardingFlagFromServer,
@@ -91,6 +90,22 @@ const Login: React.FC = () => {
       <FeriaAppShell contentClassName="login-content">
         <main className="login-layout">
           <section className="login-brand">
+            <figure className="login-brand__art" aria-hidden="true">
+              <div className="login-brand__art-frame login-brand__art-frame--main">
+                <img
+                  src="/festivo.png"
+                  alt=""
+                  className="login-brand__art-image login-brand__art-image--main"
+                />
+              </div>
+              <div className="login-brand__art-frame login-brand__art-frame--left">
+                <img
+                  src="/pensativo.png"
+                  alt=""
+                  className="login-brand__art-image login-brand__art-image--secondary"
+                />
+              </div>
+            </figure>
             <h1 className="login-brand__title">
               Bienvenido a <span className="login-brand__accent">FerIA</span>
             </h1>
@@ -98,11 +113,13 @@ const Login: React.FC = () => {
           </section>
 
           <section className="login-card">
-            {/* Playful Floating Elements for Gamified Feel */}
-            <div className="login-floating-shapes" aria-hidden="true">
-              <div className="floating-shape shape-coin">🪙</div>
-              <div className="floating-shape shape-sparkle">✨</div>
-              <div className="floating-shape shape-graph">📈</div>
+            <div className="login-card__image-hint" aria-hidden="true">
+              <span className="login-card__image-hint-shape login-card__image-hint-shape--left">
+                <span className="material-symbols-rounded">auto_awesome</span>
+              </span>
+              <span className="login-card__image-hint-shape login-card__image-hint-shape--right">
+                <span className="material-symbols-rounded">trending_up</span>
+              </span>
             </div>
 
             <button
@@ -144,12 +161,12 @@ const Login: React.FC = () => {
 
             <div className="feature-grid">
               <article className="feature-item">
-                <span className="feature-item__emoji" aria-hidden="true">🔒</span>
+                <span className="feature-item__emoji material-symbols-rounded" aria-hidden="true">lock</span>
                 <p className="feature-item__label">Privado</p>
               </article>
 
               <article className="feature-item">
-                <span className="feature-item__emoji" aria-hidden="true">🌱</span>
+                <span className="feature-item__emoji material-symbols-rounded" aria-hidden="true">eco</span>
                 <p className="feature-item__label">Crece tu lanita</p>
               </article>
             </div>
@@ -161,16 +178,6 @@ const Login: React.FC = () => {
 
           <section className="login-footer">
             <p className="login-footer__signup">
-              ¿No tienes cuenta?{' '}
-              <button
-                type="button"
-                id="link-registro"
-                className="login-footer__register-link"
-                disabled={!isCognitoConfigured}
-                onClick={() => void signIn('Google')}
-              >
-                Continuar con Google
-              </button>
               <span className="login-footer__signup-hint"> La primera vez se crea tu cuenta al completar el acceso.</span>
             </p>
             <nav aria-label="Legal" className="legal-links">
@@ -179,10 +186,6 @@ const Login: React.FC = () => {
               <a href="#ayuda" id="link-ayuda">AYUDA</a>
             </nav>
           </section>
-
-          <div className="login-theme-footer">
-            <ThemeToggle variant="inline" />
-          </div>
         </main>
       </FeriaAppShell>
     </IonPage>

@@ -1,28 +1,26 @@
 import {
   IonContent,
-  IonIcon,
   IonPage,
   IonPopover,
   IonSpinner,
   IonText,
-  useIonViewWillEnter,
+  useIonViewWillEnter
 } from '@ionic/react';
-import { lockClosedOutline, trophyOutline } from 'ionicons/icons';
 import { useCallback, useEffect, useState } from 'react';
 import {
   getEngagementSummary,
   isFeriaApiConfigured,
   type EngagementSummary,
 } from '../api/feriaApi';
-import LogrosDashboard from '../components/LogrosDashboard';
 import { FeriaAppShell } from '../components/FeriaAppShell';
+import LogrosDashboard from '../components/LogrosDashboard';
+import './Logros.css';
 import {
   computeVisitDeltas,
   persistVisitSnapshot,
   readVisitSnapshot,
   type VisitDeltas,
 } from './logrosSnapshot';
-import './Logros.css';
 
 const Logros: React.FC = () => {
   const [data, setData] = useState<EngagementSummary | null>(null);
@@ -87,6 +85,14 @@ const Logros: React.FC = () => {
               </p>
             </IonText>
 
+            <section className="home-brand-banner" aria-label="Bienvenida de FerIA">
+              <img src="/principal.png" className="home-brand-banner__image" alt="" aria-hidden="true" />
+              <div className="home-brand-banner__copy">
+                <p className="home-brand-banner__eyebrow">Tu compa financiero</p>
+                <p className="home-brand-banner__text">Aquí ves tu movimiento, tu racha y lo que sigue.</p>
+              </div>
+            </section>
+
             {!apiReady && (
               <IonText color="medium">
                 <p>Conecta la API (VITE_FERIA_API_URL) para desbloquear tus medallas.</p>
@@ -109,7 +115,7 @@ const Logros: React.FC = () => {
               <>
                 <IonText>
                   <p style={{ marginBottom: 12, fontSize: '0.9rem', color: 'var(--feria-color-primary-shade)', fontWeight: '800' }}>
-                    <span style={{ fontSize: '1.2rem', marginRight: 6 }}>🏆</span>
+                    <span style={{ fontSize: '1.2rem', marginRight: 6, verticalAlign: 'middle' }} className="material-symbols-rounded">emoji_events</span>
                     ¡Tienes {unlockedCount} de {total} medallas!
                   </p>
                 </IonText>
@@ -168,10 +174,9 @@ const Logros: React.FC = () => {
                         aria-label={`${a.title}. Toca para ver la descripción.`}
                       >
                         <div className={`logros-hex-medal ${medalMod}`} aria-hidden>
-                          <IonIcon
-                            icon={a.unlocked ? trophyOutline : lockClosedOutline}
-                            className="logros-hex-medal__icon"
-                          />
+                          <span className="material-symbols-rounded logros-hex-medal__icon">
+                            {a.unlocked ? 'emoji_events' : 'lock'}
+                          </span>
                         </div>
                         <span className="logros-tile__title">{a.title}</span>
                       </button>

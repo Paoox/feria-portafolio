@@ -10,7 +10,7 @@
   --padding-end: 0;
   --padding-top: 0;
   /* Breathing room above tab bar when layout is tight on small screens */
-  --padding-bottom: max(4px, env(safe-area-inset-bottom));
+  --padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
   --background: var(--feria-color-page);
 }
 
@@ -47,27 +47,40 @@
   gap: 0.75rem;
   align-items: flex-end;
   width: 100%;
-  max-width: 900px;
+  max-width: 56.25rem;
   margin: 0 auto;
 }
 
-.tutor-composer ion-textarea {
+.tutor-textarea-playful {
   flex: 1;
-  min-height: 48px;
-  --background: var(--feria-color-surface-muted);
+  min-height: 3.5rem;
+  --background: var(--feria-color-surface);
   --padding-start: 1rem;
   --padding-end: 1rem;
-  --padding-top: 0.85rem;
-  --padding-bottom: 0.85rem;
+  --padding-top: 1rem;
+  --padding-bottom: 1rem;
   --color: var(--feria-color-text);
   --placeholder-color: var(--feria-color-text-hint);
   --placeholder-opacity: 1;
-  border: 2px solid var(--feria-color-border);
-  border-radius: 28px;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04);
+  
+  --border-radius: 1.5rem;
+  --border-width: 0.125rem;
+  --border-color: var(--feria-color-border);
+  --border-style: solid;
+  
+  margin: 0;
+  border-radius: 1.5rem; /* Fallback for outer shadow alignment */
+  box-shadow: 0.25rem 0.25rem 0px var(--feria-color-border);
+  transition: transform 0.1s, box-shadow 0.1s;
 }
 
-.tutor-composer ion-textarea::part(native) {
+.tutor-textarea-playful.ion-focused {
+  transform: translate(-0.125rem, -0.125rem);
+  box-shadow: 0.375rem 0.375rem 0px var(--feria-color-primary-tint);
+  --border-color: var(--feria-color-primary-tint);
+}
+
+.tutor-textarea-playful::part(native) {
   color: var(--feria-color-text);
   caret-color: var(--feria-color-primary);
 }
@@ -75,7 +88,7 @@
 .chat-header-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.375rem;
 }
 
 /* Soft brand wash — same language as login / orb (greens only) */
@@ -100,7 +113,49 @@
   gap: 0.75rem;
   margin: 0 auto 0.85rem;
   width: 100%;
-  max-width: 900px;
+  max-width: 56.25rem;
+}
+
+.chat-brand-banner {
+  width: 100%;
+  max-width: 56.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin: 0 auto 1rem;
+  padding: 0.875rem 1rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--feria-color-border);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--feria-color-surface) 92%, transparent) 0%, var(--feria-color-surface) 100%);
+  box-shadow: 0 0.75rem 1.75rem rgba(44, 36, 24, 0.08);
+}
+
+.chat-brand-banner__image {
+  width: 4.25rem;
+  height: 4.25rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.chat-brand-banner__copy {
+  min-width: 0;
+}
+
+.chat-brand-banner__eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--feria-color-primary-shade);
+}
+
+.chat-brand-banner__text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--feria-color-text-secondary);
 }
 
 .chat-user,
@@ -114,7 +169,7 @@
 
 .chat-status {
   padding: 0.25rem 0.65rem;
-  border-radius: 999px;
+  border-radius: 62.4375rem;
 }
 
 .chat-status--ok {
@@ -135,8 +190,19 @@
   gap: 0.75rem;
   padding: 0.5rem 0.15rem 0.25rem;
   width: 100%;
-  max-width: 900px;
+  max-width: 56.25rem;
   margin: 0 auto;
+}
+
+@media (max-width: 30rem) {
+  .chat-brand-banner {
+    padding: 0.75rem 0.875rem;
+  }
+
+  .chat-brand-banner__image {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
 }
 
 /* Empty tutor: floating starter chips */
@@ -188,7 +254,7 @@
   text-align: left;
   color: var(--feria-color-text);
   background: var(--feria-color-surface);
-  border-radius: 999px;
+  border-radius: 62.4375rem;
   padding: 0.55rem 0.95rem;
   max-width: 100%;
   box-shadow: var(--feria-disk-shadow-elev);
@@ -201,7 +267,7 @@
 }
 
 .tutor-starter-chip:hover:not(:disabled) {
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 0.625rem 1.75rem rgba(0, 0, 0, 0.08);
   background: color-mix(in srgb, var(--feria-color-surface) 88%, var(--feria-color-primary) 12%);
 }
 
@@ -216,7 +282,7 @@
 }
 
 .ion-palette-dark .tutor-starter-chip:hover:not(:disabled) {
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.4);
   background: color-mix(in srgb, var(--feria-color-surface) 85%, var(--feria-color-primary) 15%);
 }
 
@@ -226,19 +292,19 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-5px);
+    transform: translateY(-0.3125rem);
   }
 }
 
 .chat-bubble {
-  max-width: min(84vw, 640px);
-  border-radius: 16px;
+  max-width: min(84vw, 40rem);
+  border-radius: 1rem;
   padding: 0.72rem 0.86rem;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 0.125rem 0.75rem rgba(0, 0, 0, 0.06);
 }
 
 .ion-palette-dark .chat-bubble {
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0.125rem 0.875rem rgba(0, 0, 0, 0.35);
 }
 
 .chat-bubble p {
@@ -251,7 +317,7 @@
   margin-left: auto;
   background: var(--feria-color-primary);
   color: var(--feria-color-on-primary);
-  border-bottom-right-radius: 5px;
+  border-bottom-right-radius: 0.3125rem;
   font-weight: 600;
 }
 
@@ -260,7 +326,7 @@
   background: var(--feria-color-surface);
   color: var(--feria-color-text);
   border: var(--feria-disk-border);
-  border-bottom-left-radius: 5px;
+  border-bottom-left-radius: 0.3125rem;
 }
 
 /* Markdown parsing classes */
@@ -289,7 +355,7 @@
   position: absolute;
   left: -1.2rem;
   font-size: 0.8rem;
-  top: 2px;
+  top: 0.125rem;
 }
 
 .chat-table {
@@ -305,14 +371,14 @@
 .chat-table th {
   background: var(--feria-color-primary-tint);
   color: var(--feria-color-on-primary);
-  padding: 8px 10px;
+  padding: 0.5rem 0.625rem;
   font-weight: 700;
   text-align: left;
   font-size: 0.85rem;
 }
 
 .chat-table td {
-  padding: 8px 10px;
+  padding: 0.5rem 0.625rem;
   font-size: 0.85rem;
   border-top: 1px solid var(--feria-color-border);
   background: var(--feria-color-surface-muted);
@@ -321,11 +387,11 @@
 .chat-bubble--system {
   margin-right: auto;
   margin-left: auto;
-  max-width: min(92vw, 700px);
+  max-width: min(92vw, 43.75rem);
   background: color-mix(in srgb, var(--ion-color-danger) 12%, var(--feria-color-surface-muted));
   border: 1px solid color-mix(in srgb, var(--ion-color-danger) 35%, transparent);
   color: var(--feria-color-text);
-  border-radius: 12px;
+  border-radius: 0.75rem;
 }
 
 .chat-streaming {
@@ -336,11 +402,11 @@
 }
 
 .chat-send-btn {
-  height: 44px;
+  height: 2.75rem;
   margin: 0;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40rem) {
   .chat-shell {
     padding: 0.75rem;
   }

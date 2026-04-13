@@ -1,10 +1,10 @@
 import {
   IonButton,
   IonIcon,
+  IonPage,
   IonSpinner,
   IonText,
   IonTextarea,
-  IonPage,
 } from '@ionic/react';
 import { addOutline, logOutOutline, paperPlaneOutline } from 'ionicons/icons';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -41,7 +41,7 @@ const TUTOR_STARTER_PROMPTS: readonly string[] = [
 
 const Chat: React.FC = () => {
   const history = useHistory();
-  const { signOutUser, user } = useAuth();
+  const { signOutUser } = useAuth();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
@@ -71,10 +71,6 @@ const Chat: React.FC = () => {
     }
     return 'Listo';
   }, [apiReady, historyLoading]);
-
-  const displayName = useMemo(() => {
-    return user?.email ?? user?.username ?? 'usuario';
-  }, [user?.email, user?.username]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -253,9 +249,6 @@ const Chat: React.FC = () => {
             <div className="chat-shell">
               <div className="chat-meta">
                 <IonText>
-                  <p className="chat-user">Tutor · {displayName}</p>
-                </IonText>
-                <IonText>
                   <p
                     className={`chat-status ${apiReady ? 'chat-status--ok' : 'chat-status--warn'}`}
                   >
@@ -263,6 +256,14 @@ const Chat: React.FC = () => {
                   </p>
                 </IonText>
               </div>
+
+              <section className="chat-brand-banner" aria-label="Bienvenida de FerIA">
+                <img src="/principal.png" className="chat-brand-banner__image" alt="" aria-hidden="true" />
+                <div className="chat-brand-banner__copy">
+                  <p className="chat-brand-banner__eyebrow">Tu tutor FerIA</p>
+                  <p className="chat-brand-banner__text">Pregunta sobre tus movimientos y el sistema te responde con contexto.</p>
+                </div>
+              </section>
 
               <div className="chat-feed" role="log" aria-live="polite">
                 {messages.length === 0 && !historyLoading && !isStreaming ? (
@@ -292,12 +293,12 @@ const Chat: React.FC = () => {
                   messages.map((message) => {
                     const renderMarkdown = (text: string) => {
                       if (!text) return null;
-                      
+
                       const lines = text.split('\n');
                       const elements = [];
                       let inTable = false;
                       let tableRows = [];
-                      
+
                       const processText = (str: string) => {
                         // Very basic bold and italic replacement
                         let parsed = str.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
@@ -308,7 +309,7 @@ const Chat: React.FC = () => {
 
                       for (let i = 0; i < lines.length; i++) {
                         const line = lines[i];
-                        
+
                         if (line.startsWith('|')) {
                           inTable = true;
                           if (!line.includes('---')) {
@@ -344,7 +345,7 @@ const Chat: React.FC = () => {
                           elements.push(<p key={`p-${i}`}>{processText(line)}</p>);
                         }
                       }
-                      
+
                       // Catch trailing table
                       if (inTable && tableRows.length > 0) {
                         elements.push(
@@ -366,12 +367,12 @@ const Chat: React.FC = () => {
                     };
 
                     return (
-                    <article
-                      key={message.id}
-                      className={`chat-bubble chat-bubble--${message.role}`}
-                    >
-                      {message.pending ? <p>Generando...</p> : renderMarkdown(message.content)}
-                    </article>
+                      <article
+                        key={message.id}
+                        className={`chat-bubble chat-bubble--${message.role}`}
+                      >
+                        {message.pending ? <p>Generando...</p> : renderMarkdown(message.content)}
+                      </article>
                     );
                   })
                 )}
@@ -387,6 +388,7 @@ const Chat: React.FC = () => {
           <div className="tutor-composer">
             <div className="tutor-composer-inner">
               <IonTextarea
+                className="tutor-textarea-playful"
                 autoGrow
                 aria-label="Mensaje para el tutor"
                 value={draft}
