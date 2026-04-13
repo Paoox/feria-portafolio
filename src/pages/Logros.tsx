@@ -78,6 +78,8 @@ const Logros: React.FC = () => {
       <FeriaAppShell contentClassName="logros-content">
         <div className="logros-layout ion-padding">
           <div className="logros-grid-col-summary">
+
+
             <IonText>
               <h1 className="logros-title">¡Tus Medallas y Rachas!</h1>
               <p className="feria-text-label-caps" style={{ marginBottom: 16 }}>
